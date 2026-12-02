@@ -5,8 +5,7 @@ Local live dashboard and browser-based Web Flasher for the **MR60BHA2**
 through a **Seeed Studio XIAO ESP32** USB-UART bridge.
 
 The dashboard reads the radar's complex range-Doppler data on both receive
-channels, processes it on the PC, and renders it with modern visualization
-methods — heatmaps, multispectral fusion, range-time maps, an interactive 3D
+channels, processes it on the PC, and renders it as heatmaps, multispectral fusion, range-time maps, an interactive 3D
 surface, detection overlays, and vital-sign analysis. Nearly every parameter can
 be changed live, and an automatic mode adapts contrast, thresholds, view range,
 and raw/track operation on its own.
@@ -26,7 +25,7 @@ and raw/track operation on its own.
   int16 I/Q values per frame, 8 / 16 / 32 rows selectable (firmware permitting)
 - **Five heatmap modes** — magnitude, RGB fusion of both channels, frame-to-frame
   motion, SNR above the noise floor, and RX1 − RX2 difference
-- **Modern rendering** — gamma tone mapping, histogram equalization, adjustable
+- **Rendering** — gamma tone mapping, histogram equalization, adjustable
   persistence/afterglow, auto contrast with percentiles, seven colormaps
 - **Range-time heatmap (RTI)** — ~20 s of history, own contrast normalization
 - **Interactive 3D surface** — drag to rotate, wheel to zoom, double-click to
@@ -54,7 +53,7 @@ and raw/track operation on its own.
 | [MR60BHA2 / HLK-LD6002](https://s.click.aliexpress.com/e/_c2I9PPKt) | Andar ADT6101P, ARM Cortex-M3, 2 TX / 2 RX, 58–62 GHz |
 | Seeed Studio XIAO ESP32 | USB-CDC bridge between the PC and the radar UART |
 
-### Where to buy
+### Shopping links
 
 | <a href="https://espsoup.com/go/mr60bha2"><img src="https://espsoup.com/amzimg/mr60bha2" width="170" alt="Seeed Studio MR60BHA2 60 GHz mmWave kit"></a> | <a href="https://s.click.aliexpress.com/e/_c3DkZtWD"><img src="docs/buy/xiao-mr60bha2-kit.jpg" width="170" alt="XIAO ESP32-C6 with MR60BHA2 60 GHz radar kit"></a> | <a href="https://s.click.aliexpress.com/e/_c2I9PPKt"><img src="docs/buy/hlk-ld6002.jpg" width="170" alt="HLK-LD6002 60 GHz radar module"></a> |
 |:---:|:---:|:---:|
@@ -131,7 +130,7 @@ only and is not reachable from the network.
 
 ---
 
-## The Seven Views
+## Views
 
 | Tab | Content |
 |---|---|
@@ -210,7 +209,7 @@ can make the device unusable until it is recovered with a wired programmer.
 
 ---
 
-## Build Your Own Firmware
+## Custom Firmware
 
 The **Firmware** tab is a three-step studio: back up the original, build a tuned
 image, then flash it yourself. Every step is local; the dashboard never opens
@@ -318,7 +317,7 @@ simultaneously.
 
 ---
 
-## What This Repository Does Not Contain
+## Excluded Content
 
 This is a **dashboard and tooling** project. It deliberately excludes:
 
