@@ -6,16 +6,15 @@ through a **Seeed Studio XIAO ESP32** USB-UART bridge.
 
 The dashboard reads the radar's complex range-Doppler data on both receive
 channels, processes it on the PC, and renders it as heatmaps, multispectral fusion, range-time maps, an interactive 3D
-surface, detection overlays, and vital-sign analysis. Nearly every parameter can
-be changed live, and an automatic mode adapts contrast, thresholds, view range,
-and raw/track operation on its own.
+surface, detection overlays, and vital-sign analysis. Most parameters can be
+changed live; an automatic mode adapts contrast, thresholds, view range, and
+raw/track operation.
 
 <p align="center">
   <img src="docs/dashboard.png" alt="Radar Control dashboard: RX1 and RX2 range-Doppler heatmaps, fused view, and range-time map" width="100%">
 </p>
 
-> The screenshot shows **demo mode** with synthetic data — no radar is required
-> to explore the interface.
+> The screenshot shows **demo mode** with synthetic data; no radar required.
 
 ---
 
@@ -58,12 +57,11 @@ and raw/track operation on its own.
 | <a href="https://espsoup.com/go/mr60bha2"><img src="https://espsoup.com/amzimg/mr60bha2" width="170" alt="Seeed Studio MR60BHA2 60 GHz mmWave kit"></a> | <a href="https://s.click.aliexpress.com/e/_c3DkZtWD"><img src="docs/buy/xiao-mr60bha2-kit.jpg" width="170" alt="XIAO ESP32-C6 with MR60BHA2 60 GHz radar kit"></a> | <a href="https://s.click.aliexpress.com/e/_c2I9PPKt"><img src="docs/buy/hlk-ld6002.jpg" width="170" alt="HLK-LD6002 60 GHz radar module"></a> |
 |:---:|:---:|:---:|
 | **Seeed Studio MR60BHA2 kit** | **XIAO ESP32-C6 + MR60BHA2 kit** | **HLK-LD6002 radar module** |
-| XIAO ESP32-C6 + HLK-LD6002 radar, ready to use as the bridge described here | Same combination: radar and XIAO bridge on one board | Radar only — bring your own XIAO or USB-UART bridge |
+| XIAO ESP32-C6 + HLK-LD6002 radar, works as the bridge described here | Same combination: radar and XIAO bridge on one board | Radar only, needs a XIAO or USB-UART bridge |
 | [View on Amazon](https://espsoup.com/go/mr60bha2) | [View on AliExpress](https://s.click.aliexpress.com/e/_c3DkZtWD) | [View on AliExpress](https://s.click.aliexpress.com/e/_c2I9PPKt) |
 
-<sub>**Ad** · affiliate links: Amazon, AliExpress. I may earn a commission on qualifying purchases at no extra cost
-to you. As an Amazon Associate I earn from qualifying purchases. Product photos from Amazon and AliExpress. Check the product details
-before you buy.</sub>
+<sub>**Ad** · affiliate links: Amazon, AliExpress. I may earn a commission on qualifying purchases.
+As an Amazon Associate I earn from qualifying purchases. Product photos from Amazon and AliExpress.</sub>
 
 Wire the radar UART to the XIAO (radar TX → XIAO RX, radar RX → XIAO TX, common
 ground) and power the module according to its datasheet. The bridge enumerates
@@ -221,7 +219,7 @@ the bootloader and never flashes.
 > flash back, and the vendor OTA tool has no dump function. A true chip backup
 > therefore requires an **external SWD programmer** (read protection is unknown;
 > it may be locked). Otherwise, keep a legally obtained **vendor full image** as
-> your base — that is the practical path for most users.
+> your base.
 
 The **firmware vault** (`firmware_vault/`) stores immutable copies of images you
 import:
@@ -319,7 +317,7 @@ simultaneously.
 
 ## Excluded Content
 
-This is a **dashboard and tooling** project. It deliberately excludes:
+This is a **dashboard and tooling** project. It excludes:
 
 - radar firmware, the vendor SDK, decompiled code, and flash backups
 - vault copies (`firmware_vault/`) and generated images (`firmware_out/`)
@@ -373,7 +371,7 @@ endpoints are `/`, `/flasher`, `/api/state`, `/api/stream`, `/api/config`,
 | Firmware tab: "already contains tuning patches" | use an unmodified original as the build base |
 | Need a true chip dump | the UART bootloader cannot read flash; use SWD or the vendor image |
 
-Run the self-test for a quick diagnosis:
+Self-test:
 
 ```bat
 python -I advanced_dashboard.py --selftest
